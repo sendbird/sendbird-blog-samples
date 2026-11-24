@@ -30,8 +30,10 @@ export function SignInScreen({ notice }: { notice?: string }) {
   };
 
   return (
-    <main className="flex min-h-dvh w-full items-center justify-center bg-surface px-4 py-10 text-ink">
-      <div className="w-full max-w-sm rounded-3xl bg-panel p-8 shadow-xl shadow-black/5 ring-1 ring-line">
+    <main className="relative flex min-h-dvh w-full items-center justify-center bg-surface px-4 py-10 text-ink">
+      {/* A green band across the top, the same green as the chat headers. */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[40dvh] bg-header" />
+      <div className="relative w-full max-w-sm rounded-3xl bg-panel p-8 shadow-xl shadow-black/10 ring-1 ring-line">
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
           <ChatterlyLogo size={64} />
           <h1 className="text-2xl font-semibold tracking-tight">Chatterly</h1>

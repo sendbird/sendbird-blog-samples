@@ -1,7 +1,9 @@
 // Values handed to SendbirdProvider and GroupChannelList. They are module constants on purpose: the
 // provider re-applies colorSet whenever the object identity changes.
 //
-// source: https://sendbird.com/docs/chat/uikit/v3/react/theme-and-style-resources/color-resources (colorSet: UIKit CSS variable names)
+// source: https://sendbird.com/docs/chat/uikit/v3/react/theme-and-style-resources/color-resources (colorSet: UIKit CSS variable names; secondary colors the read receipt icons)
+// source: https://sendbird.com/docs/chat/uikit/v3/react/theme-and-style-resources/theme-resources (dark theme backgrounds are Background-400 to Background-700)
+// source: node_modules/@sendbird/uikit-react/SendbirdProvider.js (installed 3.20.1: DEFAULT_COLOR_SET has --sendbird-dark-background-400 to -700; colorSet is merged over it)
 // source: https://sendbird.com/docs/chat/uikit/v3/react/features/voice-message (uikitOptions.groupChannel.enableVoiceMessage)
 // source: https://sendbird.com/docs/chat/uikit/v3/react/features/typing-indicator (groupChannel.enableTypingIndicator, typingIndicatorTypes; groupChannelList.enableTypingIndicator)
 // source: https://sendbird.com/docs/chat/uikit/v3/react/features/delivery-receipt (groupChannelList.enableMessageReceiptStatus)
@@ -19,29 +21,36 @@ import type { GroupChannelListProps } from '@sendbird/uikit-react/GroupChannelLi
 export const CHATTERLY_BREAKPOINT = '767px';
 export const NARROW_SCREEN_QUERY = `(max-width: ${CHATTERLY_BREAKPOINT})`;
 
-// Chatterly's palette: indigo for the brand (buttons, your own message bubbles) and coral for
-// accents (read receipts, default avatars). Light and dark variants, so both themes match.
+// Chatterly's palette for UIKit, the same shades as app/globals.css. Primary (green): buttons, icons,
+// links, the send button, unread badges, and the selected chat. Secondary (blue): the check marks of
+// read messages (light: secondary-300, dark: secondary-200); UIKit also uses it for broadcast-channel
+// and form-message icons, which Chatterly doesn't show. Dark background: green-tinted dark surfaces.
+// The headers, the chat background, and the message bubbles are styled in chatterly-uikit.css.
 export const CHATTERLY_COLOR_SET: SendbirdProviderProps['colorSet'] = {
-  '--sendbird-light-primary-500': '#25308a',
-  '--sendbird-light-primary-400': '#3442b5',
-  '--sendbird-light-primary-300': '#4353d6',
-  '--sendbird-light-primary-200': '#a9b1f7',
-  '--sendbird-light-primary-100': '#e3e6ff',
-  '--sendbird-light-secondary-500': '#96301b',
-  '--sendbird-light-secondary-400': '#c54227',
-  '--sendbird-light-secondary-300': '#e8573a',
-  '--sendbird-light-secondary-200': '#ffa98f',
-  '--sendbird-light-secondary-100': '#ffe3da',
-  '--sendbird-dark-primary-500': '#25308a',
-  '--sendbird-dark-primary-400': '#3442b5',
-  '--sendbird-dark-primary-300': '#6672e8',
-  '--sendbird-dark-primary-200': '#8f99ff',
-  '--sendbird-dark-primary-100': '#c9ceff',
-  '--sendbird-dark-secondary-500': '#96301b',
-  '--sendbird-dark-secondary-400': '#c54227',
-  '--sendbird-dark-secondary-300': '#e8573a',
-  '--sendbird-dark-secondary-200': '#ff8a6e',
-  '--sendbird-dark-secondary-100': '#ffc7b8',
+  '--sendbird-light-primary-500': '#06402f',
+  '--sendbird-light-primary-400': '#0a5641',
+  '--sendbird-light-primary-300': '#0e6b52',
+  '--sendbird-light-primary-200': '#73c7a4',
+  '--sendbird-light-primary-100': '#d9f1e6',
+  '--sendbird-light-secondary-500': '#0d4f8f',
+  '--sendbird-light-secondary-400': '#1463b0',
+  '--sendbird-light-secondary-300': '#1a76cf',
+  '--sendbird-light-secondary-200': '#66adf0',
+  '--sendbird-light-secondary-100': '#d3e8fc',
+  '--sendbird-dark-primary-500': '#0f4a37',
+  '--sendbird-dark-primary-400': '#1b6a50',
+  '--sendbird-dark-primary-300': '#34b382',
+  '--sendbird-dark-primary-200': '#5fd0a2',
+  '--sendbird-dark-primary-100': '#c9f2df',
+  '--sendbird-dark-secondary-500': '#0f4f8c',
+  '--sendbird-dark-secondary-400': '#1b6fbf',
+  '--sendbird-dark-secondary-300': '#3a8fe0',
+  '--sendbird-dark-secondary-200': '#66b0f4',
+  '--sendbird-dark-secondary-100': '#d3e8fc',
+  '--sendbird-dark-background-700': '#060c0a',
+  '--sendbird-dark-background-600': '#121c19',
+  '--sendbird-dark-background-500': '#1d2a26',
+  '--sendbird-dark-background-400': '#283833',
 };
 
 export const CHATTERLY_STRING_SET: SendbirdProviderProps['stringSet'] = {
