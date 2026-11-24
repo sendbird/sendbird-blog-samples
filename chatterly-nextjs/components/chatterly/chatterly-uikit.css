@@ -1,0 +1,28 @@
+/*
+ * Chatterly's adjustments to Sendbird UIKit's stylesheet. Imported right after
+ * @sendbird/uikit-react/dist/index.css (components/chatterly/SignedInChat.tsx); the .chatterly-shell
+ * prefix makes each rule more specific than UIKit's own, so the import order does not matter.
+ * UIKit class names: @sendbird/uikit-react 3.20.1 dist/index.css.
+ * source: https://sendbird.com/docs/chat/uikit/v3/react/theme-and-style-resources/color-resources
+ *   (customize components by overriding the rules in UIKit's stylesheet)
+ */
+
+/* UIKit's group channel list and channel settings are 320px wide; Chatterly's panes set the width. */
+.chatterly-shell .sendbird-channel-list,
+.chatterly-shell .sendbird-channel-settings {
+  width: 100%;
+}
+
+/* The panes already draw their own dividers. */
+.chatterly-shell .sendbird-conversation {
+  border: 0;
+}
+
+/* Phones: 16px text in the message input, the size the rest of the app uses for fields on a phone,
+   so iPhone Safari does not zoom in when the input gets focus. */
+@media (max-width: 767px) {
+  .chatterly-shell .sendbird-message-input .sendbird-message-input--textarea,
+  .chatterly-shell .sendbird-message-input .sendbird-message-input--placeholder {
+    font-size: 16px;
+  }
+}

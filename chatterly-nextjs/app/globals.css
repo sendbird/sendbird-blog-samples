@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/* Chatterly's colors. The chat UI (Sendbird UIKit) gets the same palette from
+   components/chatterly/uikit-config.ts (CHATTERLY_COLOR_SET). */
+:root {
+  --chatterly-brand: #4353d6;
+  --chatterly-brand-strong: #3442b5;
+  --chatterly-on-brand: #ffffff;
+  --chatterly-accent: #c54227;
+  --chatterly-surface: #f3f4fb;
+  --chatterly-panel: #ffffff;
+  --chatterly-ink: #171a2b;
+  --chatterly-muted: #5c6280;
+  --chatterly-line: rgba(23, 26, 43, 0.12);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chatterly-brand: #8f99ff;
+    --chatterly-brand-strong: #a9b1f7;
+    --chatterly-on-brand: #10132a;
+    --chatterly-accent: #ff8a6e;
+    --chatterly-surface: #0d0f1c;
+    --chatterly-panel: #161616;
+    --chatterly-ink: #eef0ff;
+    --chatterly-muted: #a3a8c3;
+    --chatterly-line: rgba(255, 255, 255, 0.12);
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-brand: var(--chatterly-brand);
+  --color-brand-strong: var(--chatterly-brand-strong);
+  --color-on-brand: var(--chatterly-on-brand);
+  --color-accent: var(--chatterly-accent);
+  --color-surface: var(--chatterly-surface);
+  --color-panel: var(--chatterly-panel);
+  --color-ink: var(--chatterly-ink);
+  --color-muted: var(--chatterly-muted);
+  --color-line: var(--chatterly-line);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--chatterly-surface);
+  color: var(--chatterly-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
