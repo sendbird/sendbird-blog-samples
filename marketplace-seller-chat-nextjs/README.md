@@ -43,7 +43,7 @@ Run the commands below in `1-start/`.
 
 1. Copy `.env.example` to `.env.local` and set `SESSION_SECRET` to a long random string. Then add a `SENDBIRD_API_TOKEN=` line with your API token. Put the token in the file yourself; don't paste it into the Claude Code chat.
 2. Run `npm install` and `npm run dev`, and check that you can log in as Alex.
-3. Install the Sendbird CLI and plugins, then start a new Claude Code session in `1-start/`:
+3. Sendbird CLI needs Node.js 22.23.4+ or 24.22.1+, and the Client plugin needs `bash` and `jq`. Install the Sendbird CLI and plugins, then start a new Claude Code session in `1-start/`:
 
    ```bash
    npm install -g @sendbird/cli
