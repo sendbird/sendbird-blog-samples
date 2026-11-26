@@ -28,7 +28,8 @@ try {
       const rows = list.locator('[data-history-row]');
       const older = page.getByRole('button', { name: 'Load older messages' });
       await count(1000).waitFor();
-      await page.getByRole('button', { name: 'Jump to latest' }).click();
+      const latest = page.getByRole('button', { name: 'Jump to latest' });
+      await latest.click();
       await list.locator('[data-history-row="2000"]').waitFor();
       const mountedAtLatest = await rows.count();
       assert(mountedAtLatest > 0 && mountedAtLatest < 100);
@@ -64,9 +65,29 @@ try {
       await page.getByText('1 collections disposed', { exact: true }).waitFor();
       await page.getByRole('button', { name: 'Reopen history' }).click();
       await count(1000).waitFor();
+
+      await page.goto(new URL('?simulate-load-errors', url).href);
+      const alert = page.getByRole('alert');
+      const retry = page.getByRole('button', { name: 'Retry loading history' });
+      await alert.getByText('Unable to load chat history', { exact: true }).waitFor();
+      assert.equal(await older.isEnabled(), false);
+      assert.equal(await latest.isEnabled(), false);
+      await retry.press('Enter');
+      await count(1000).waitFor();
+      await page.getByText('1 collections disposed', { exact: true }).waitFor();
+      await retry.waitFor({ state: 'hidden' });
+      await alert.waitFor({ state: 'hidden' });
+
+      await older.click();
+      await alert.getByText('Unable to load older messages. Try again.', { exact: true }).waitFor();
+      await count(1000).waitFor();
+      assert.equal(await older.isEnabled(), true);
+      await older.click();
+      await count(1020).waitFor();
+      await alert.waitFor({ state: 'hidden' });
       assert.deepEqual(pageErrors, []);
       assert.deepEqual(external, []);
-      cases.push({ width, mountedAtLatest, anchor: before.id, driftPx, counts: [1000, 1020, 1040], disposed: true });
+      cases.push({ width, mountedAtLatest, anchor: before.id, driftPx, counts: [1000, 1020, 1040], disposed: true, recoveredFromLoadErrors: true });
     } finally {
       await context.close();
     }

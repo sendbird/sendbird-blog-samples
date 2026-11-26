@@ -13,7 +13,12 @@ function syntheticMessage(id: number): BaseMessage {
   } as unknown as BaseMessage;
 }
 
-export function fixtureChannel(onLifecycle: (event: 'created' | 'disposed') => void): HistoryChannel {
+export function fixtureChannel(
+  onLifecycle: (event: 'created' | 'disposed') => void,
+  simulateLoadErrors = false,
+): HistoryChannel {
+  let failInitial = simulateLoadErrors;
+  let failOlder = simulateLoadErrors;
   return {
     createMessageCollection() {
       onLifecycle('created');
@@ -25,7 +30,15 @@ export function fixtureChannel(onLifecycle: (event: 'created' | 'disposed') => v
           const handler: Initialize = {
             onCacheResult() { return handler; },
             onApiResult(cb: ApiCallback) {
-              setTimeout(() => { if (!disposed) cb(null, api); }, 20);
+              setTimeout(() => {
+                if (disposed) return;
+                if (failInitial) {
+                  failInitial = false;
+                  cb(new Error('Synthetic initial history load failure'), null);
+                } else {
+                  cb(null, api);
+                }
+              }, 20);
               return handler;
             },
           };
@@ -34,6 +47,10 @@ export function fixtureChannel(onLifecycle: (event: 'created' | 'disposed') => v
         get hasPrevious() { return oldest > 961; },
         async loadPrevious() {
           await new Promise((resolve) => setTimeout(resolve, 50));
+          if (failOlder) {
+            failOlder = false;
+            throw new Error('Synthetic older page failure');
+          }
           oldest -= 20;
           return Array.from({ length: 20 }, (_, index) => syntheticMessage(oldest + index))
             .concat(syntheticMessage(oldest + 20)); // Page overlap exercises stable ID de-duplication.

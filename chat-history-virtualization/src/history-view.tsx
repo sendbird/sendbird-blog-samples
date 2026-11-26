@@ -4,6 +4,8 @@ import type { VirtuosoHandle } from 'react-virtuoso';
 import { createHistory } from './collection';
 import type { HistoryChannel, HistoryRow } from './collection';
 
+type LoadFailure = { phase: 'initial' | 'older'; message: string };
+
 const startIndex = 100_000;
 const order = (a: HistoryRow, b: HistoryRow) => a.time - b.time || a.id - b.id;
 
@@ -14,7 +16,8 @@ function orderedUnique(rows: HistoryRow[]) {
 export function HistoryView({ channel }: { channel: HistoryChannel }) {
   const [page, setPage] = useState({ rows: [] as HistoryRow[], firstItemIndex: startIndex, hasPrevious: false });
   const [loading, setLoading] = useState(false);
-  const [failure, setFailure] = useState('');
+  const [failure, setFailure] = useState<LoadFailure | null>(null);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const active = useRef<ReturnType<typeof createHistory> | null>(null);
   const fetching = useRef(false);
   const list = useRef<VirtuosoHandle>(null);
@@ -24,27 +27,27 @@ export function HistoryView({ channel }: { channel: HistoryChannel }) {
     active.current = history;
     fetching.current = false;
     setLoading(false);
-    setFailure('');
+    setFailure(null);
     setPage({ rows: [], firstItemIndex: startIndex, hasPrevious: false });
     history.initialize((rows, hasPrevious) => {
       if (active.current === history) {
         setPage({ rows: orderedUnique(rows), firstItemIndex: startIndex, hasPrevious });
       }
     }, (message) => {
-      if (active.current === history) setFailure(message);
+      if (active.current === history) setFailure({ phase: 'initial', message });
     });
     return () => {
       if (active.current === history) active.current = null;
       history.dispose();
     };
-  }, [channel]);
+  }, [channel, loadAttempt]);
 
   async function loadOlder() {
     const history = active.current;
     if (!history || fetching.current || !page.hasPrevious) return;
     fetching.current = true;
     setLoading(true);
-    setFailure('');
+    setFailure(null);
     try {
       const next = await history.older();
       if (active.current !== history) return;
@@ -59,7 +62,9 @@ export function HistoryView({ channel }: { channel: HistoryChannel }) {
         };
       });
     } catch {
-      if (active.current === history) setFailure('Unable to load older messages. Try again.');
+      if (active.current === history) {
+        setFailure({ phase: 'older', message: 'Unable to load older messages. Try again.' });
+      }
     } finally {
       if (active.current === history) {
         fetching.current = false;
@@ -80,7 +85,12 @@ export function HistoryView({ channel }: { channel: HistoryChannel }) {
         </button>
         <output aria-live="polite">{page.rows.length} messages loaded</output>
       </div>
-      {failure && <p role="alert">{failure}</p>}
+      {failure && <p role="alert">{failure.message}</p>}
+      {failure?.phase === 'initial' && (
+        <button type="button" onClick={() => setLoadAttempt(attempt => attempt + 1)}>
+          Retry loading history
+        </button>
+      )}
       {page.rows.length > 0 && (
         <Virtuoso
           ref={list}

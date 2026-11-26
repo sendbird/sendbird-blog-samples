@@ -4,12 +4,14 @@ import { HistoryView } from './history-view';
 import { fixtureChannel } from './fixture';
 import './style.css';
 
+const simulateLoadErrors = new URLSearchParams(window.location.search).has('simulate-load-errors');
+
 function Demo() {
   const [open, setOpen] = useState(true);
   const [disposed, setDisposed] = useState(0);
   const channel = useMemo(() => fixtureChannel((event) => {
     if (event === 'disposed') setDisposed((count) => count + 1);
-  }), []);
+  }, simulateLoadErrors), []);
   return (
     <main>
       <h1>Virtualize Sendbird chat history</h1>
