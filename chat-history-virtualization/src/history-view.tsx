@@ -91,14 +91,15 @@ export function HistoryView({ channel }: { channel: HistoryChannel }) {
           firstItemIndex={page.firstItemIndex}
           defaultItemHeight={70}
           computeItemKey={(_, row) => row.id}
-          itemContent={(_, row) => (
-            <article data-history-row={row.id}>
-              <p>{row.body}</p>
-              <time dateTime={new Date(row.time).toISOString()}>
-                {new Date(row.time).toISOString().slice(11, 16)} UTC
-              </time>
-            </article>
-          )}
+          itemContent={(_, row) => {
+            const timestamp = new Date(row.time).toISOString();
+            return (
+              <article data-history-row={row.id}>
+                <p>{row.body}</p>
+                <time dateTime={timestamp}>{timestamp.slice(11, 16)} UTC</time>
+              </article>
+            );
+          }}
         />
       )}
     </section>

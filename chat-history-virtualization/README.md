@@ -36,7 +36,7 @@ npm run browser:install
 npm run smoke
 ```
 
-The production-build Chromium smoke test runs at 1280 px and 390 px. It checks both overlapping fixture pages, the reading anchor after a prepend, the mounted DOM row count, and disposal and reopening. Row counts measure mounted DOM nodes.
+The production-build Chromium smoke test runs at 1280 px and 390 px. It checks both overlapping fixture pages, the reading anchor after a prepend, the mounted DOM row count, and disposal and reopening.
 
 ## Before you deploy
 
