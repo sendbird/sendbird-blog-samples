@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* Chatterly's colors: a green chat-app look in light and dark, in Chatterly's own shades. Every
+   screen reads them from here: the app's screens through the Tailwind colors below, and the chat UI
+   (Sendbird UIKit) through components/chatterly/chatterly-uikit.css (headers, chat background,
+   message bubbles). UIKit's buttons, icons, read check marks, and dark-mode surfaces use the same
+   shades from components/chatterly/uikit-config.ts (CHATTERLY_COLOR_SET). */
+:root {
+  --chatterly-brand: #0e6b52;
+  --chatterly-brand-strong: #0a5641;
+  --chatterly-on-brand: #ffffff;
+  --chatterly-accent: #b3341b;
+  --chatterly-surface: #eef2ef;
+  --chatterly-panel: #ffffff;
+  --chatterly-ink: #111b17;
+  --chatterly-muted: #55625c;
+  --chatterly-line: rgba(17, 27, 23, 0.12);
+
+  /* Headers: the chat list, the conversation, and the chat info panel. */
+  --chatterly-header: #0e6b52;
+  --chatterly-on-header: #ffffff;
+  --chatterly-on-header-muted: rgba(255, 255, 255, 0.82);
+
+  /* The conversation. */
+  --chatterly-chat: #efe4d3; /* plain background behind the messages */
+  --chatterly-chat-muted: #5d584f; /* times, dates, "… is typing", and reply labels on that background */
+  --chatterly-tick: #7d776d; /* sent and delivered check marks; read ones are blue (CHATTERLY_COLOR_SET) */
+  --chatterly-bubble-out: #d5f2c8; /* your own messages */
+  --chatterly-bubble-out-hover: #c8ebb9;
+  --chatterly-on-bubble-out: #0f2419;
+  --chatterly-on-bubble-out-muted: #3e5a48;
+  --chatterly-bubble-in: #ffffff; /* messages from others */
+  --chatterly-bubble-in-hover: #f3eee6;
+  --chatterly-quote: #e6dccb; /* the quoted message above a reply */
+  --chatterly-voice-played: rgba(14, 107, 82, 0.18); /* the played part of a voice message */
+
+  /* The logo: a green tile with a white speech bubble. */
+  --chatterly-logo: #0e6b52;
+  --chatterly-logo-mark: #ffffff;
+  --chatterly-logo-dot: #4cc896;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chatterly-brand: #5fd0a2;
+    --chatterly-brand-strong: #86ddb9;
+    --chatterly-on-brand: #06231a;
+    --chatterly-accent: #ff8a6e;
+    --chatterly-surface: #0b1411;
+    --chatterly-panel: #121c19;
+    --chatterly-ink: #e7efeb;
+    --chatterly-muted: #9fb1aa;
+    --chatterly-line: rgba(231, 239, 235, 0.12);
+
+    --chatterly-header: #16503f;
+    --chatterly-on-header: #eef7f2;
+    --chatterly-on-header-muted: rgba(238, 247, 242, 0.78);
+
+    --chatterly-chat: #0b1411;
+    --chatterly-chat-muted: #9aaea6;
+    --chatterly-tick: #7e8f88;
+    --chatterly-bubble-out: #1d5a45;
+    --chatterly-bubble-out-hover: #226650;
+    --chatterly-on-bubble-out: #e9f6ef;
+    --chatterly-on-bubble-out-muted: #b4d3c4;
+    --chatterly-bubble-in: #1d2a26;
+    --chatterly-bubble-in-hover: #263631;
+    --chatterly-quote: #17231f;
+    --chatterly-voice-played: rgba(255, 255, 255, 0.1);
+
+    --chatterly-logo: #17795c;
+    --chatterly-logo-mark: #ffffff;
+    --chatterly-logo-dot: #5fd0a2;
+
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-brand: var(--chatterly-brand);
+  --color-brand-strong: var(--chatterly-brand-strong);
+  --color-on-brand: var(--chatterly-on-brand);
+  --color-accent: var(--chatterly-accent);
+  --color-surface: var(--chatterly-surface);
+  --color-panel: var(--chatterly-panel);
+  --color-ink: var(--chatterly-ink);
+  --color-muted: var(--chatterly-muted);
+  --color-line: var(--chatterly-line);
+  --color-header: var(--chatterly-header);
+  --color-on-header: var(--chatterly-on-header);
+  --color-on-header-muted: var(--chatterly-on-header-muted);
+  --color-logo: var(--chatterly-logo);
+  --color-logo-mark: var(--chatterly-logo-mark);
+  --color-logo-dot: var(--chatterly-logo-dot);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--chatterly-surface);
+  color: var(--chatterly-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}

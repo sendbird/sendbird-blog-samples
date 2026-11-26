@@ -1,0 +1,171 @@
+/*
+ * Chatterly's look for Sendbird UIKit: green headers, a plain chat background, light green bubbles
+ * for your own messages (dark green in dark mode), and readable text on every bubble. The colors are
+ * the --chatterly-* tokens in app/globals.css. They follow the device's light or dark setting, the
+ * same setting that picks UIKit's theme (components/chatterly/media.ts). UIKit's buttons, icons, and
+ * blue read check marks come from CHATTERLY_COLOR_SET (components/chatterly/uikit-config.ts).
+ *
+ * Imported right after @sendbird/uikit-react/dist/index.css (components/chatterly/SignedInChat.tsx).
+ * Each themed rule starts with :is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell and
+ * repeats the state classes of the UIKit rule it replaces, so it outranks UIKit's rule for the same
+ * element and state whatever the stylesheet order.
+ * UIKit class names: @sendbird/uikit-react 3.20.1 dist/index.css.
+ * source: node_modules/@sendbird/uikit-react/dist/index.css (the UIKit rules replaced here)
+ * source: https://sendbird.com/docs/chat/uikit/v3/react/theme-and-style-resources/color-resources
+ *   (customize components by overriding the rules in UIKit's stylesheet)
+ * source: https://github.com/sendbird/sendbird-uikit-react/blob/v3.19.1/src/styles/_color-themes.scss#L166-L178
+ *   (UIKit applies theme colors under .sendbird-theme--light and .sendbird-theme--dark)
+ */
+
+/* UIKit's group channel list and channel settings are 320px wide; Chatterly's panes set the width. */
+.chatterly-shell .sendbird-channel-list,
+.chatterly-shell .sendbird-channel-settings {
+  width: 100%;
+}
+
+/* The conversation: a plain background behind the messages and the message input (beige in light
+   mode, a dark green-black in dark mode). The panes already draw their own dividers. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-conversation {
+  background-color: var(--chatterly-chat);
+  border: 0;
+}
+
+/* Green headers on the conversation and the chat info panel, with a white title and white icons.
+   The chat list header is Chatterly's own (ChatHome.tsx) and uses the same colors. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell :is(.sendbird-chat-header, .sendbird-channel-settings__header) {
+  background-color: var(--chatterly-header);
+  border-bottom-color: transparent;
+}
+
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell :is(.sendbird-chat-header, .sendbird-channel-settings__header) .sendbird-ui-header__middle__title {
+  color: var(--chatterly-on-header);
+}
+
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell :is(.sendbird-chat-header, .sendbird-channel-settings__header) .sendbird-ui-header__middle__subtitle {
+  color: var(--chatterly-on-header-muted);
+}
+
+/* The back arrow, mute, search, info, and close icons; the chat's avatar keeps its own colors. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell :is(.sendbird-chat-header, .sendbird-channel-settings__header) :is(.sendbird-ui-header__left > .sendbird-icon, .sendbird-ui-header__right .sendbird-icon) [class*='fill'] {
+  fill: var(--chatterly-on-header);
+}
+
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell :is(.sendbird-chat-header, .sendbird-channel-settings__header) .sendbird-iconbutton:is(:hover, :active) {
+  background-color: color-mix(in srgb, var(--chatterly-on-header) 16%, transparent);
+}
+
+/* Your own messages: light green with dark text in light mode, dark green with light text in dark
+   mode. Text, link previews, files, voice messages, unknown message types, and the strip under a
+   bubble that holds its reactions. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-text-message-item-body.outgoing,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-text-message-item-body.disable-hover:is(.mouse-hover, :hover).outgoing,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-og-message-item-body.outgoing .sendbird-og-message-item-body__text-bubble,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-file-message-item-body.outgoing,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-unknown-message-item-body.outgoing,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-content.outgoing .sendbird-voice-message-item-body .progress-bar-color--primary,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-content-reactions.primary {
+  background-color: var(--chatterly-bubble-out);
+}
+
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-text-message-item-body:not(.disable-hover):is(.mouse-hover, :hover).outgoing,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-og-message-item-body:is(.mouse-hover, :hover).outgoing .sendbird-og-message-item-body__text-bubble,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-file-message-item-body:is(.mouse-hover, :hover).outgoing,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-unknown-message-item-body:is(.mouse-hover, :hover).outgoing,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-content-reactions.primary:is(.mouse-hover, :hover) {
+  background-color: var(--chatterly-bubble-out-hover);
+}
+
+/* Text on your own bubbles: the message and its links, file names, the voice message's length. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-text-message-item-body.outgoing,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-og-message-item-body.outgoing .sendbird-og-message-item-body__text-bubble,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-content.outgoing .sendbird-message-content__middle__message-item-body .sendbird-label--color-oncontent-1 {
+  color: var(--chatterly-on-bubble-out);
+}
+
+/* "(edited)" and other secondary text on your own bubbles. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-content.outgoing .sendbird-message-content__middle__message-item-body :is(.sendbird-label--color-oncontent-2, .sendbird-label--color-oncontent-3) {
+  color: var(--chatterly-on-bubble-out-muted);
+}
+
+/* Messages from others: white in light mode, a dark green-gray in dark mode, with UIKit's own text
+   colors. Also the "… is typing" bubble and the reaction strip under these and image messages. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-text-message-item-body.incoming,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-text-message-item-body.disable-hover:is(.mouse-hover, :hover).incoming,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-og-message-item-body.incoming .sendbird-og-message-item-body__text-bubble,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-file-message-item-body.incoming,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-unknown-message-item-body.incoming,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-content.incoming .sendbird-voice-message-item-body .progress-bar-color--gray,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-content-reactions:not(.primary),
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .typing-dots-container {
+  background-color: var(--chatterly-bubble-in);
+}
+
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-text-message-item-body:not(.disable-hover):is(.mouse-hover, :hover).incoming,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-og-message-item-body:is(.mouse-hover, :hover).incoming .sendbird-og-message-item-body__text-bubble,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-file-message-item-body:is(.mouse-hover, :hover).incoming,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-unknown-message-item-body:is(.mouse-hover, :hover).incoming,
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-content-reactions:not(.primary):is(.mouse-hover, :hover) {
+  background-color: var(--chatterly-bubble-in-hover);
+}
+
+/* The file icon and the voice message's play button on others' messages: a tinted circle or square,
+   so they still stand out on the white bubble. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-content.incoming :is(.sendbird-file-message-item-body__file-icon, .sendbird-voice-message-item-body__status-button__button) {
+  background-color: var(--chatterly-surface);
+}
+
+/* The part of a voice message that has played, on both kinds of bubbles. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-voice-message-item-body .sendbird-progress-bar__fill {
+  background-color: var(--chatterly-voice-played);
+}
+
+/* Links in messages are underlined, so they stand out from the text around them. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-content .sendbird-word__url {
+  text-decoration: underline;
+}
+
+/* The quoted message above a reply: solid instead of UIKit's half-transparent look, so its text stays
+   readable on the chat background. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-quote-message .sendbird-quote-message__replied-message :is(.sendbird-quote-message__replied-message__text-message, .sendbird-quote-message__replied-message__file-message) {
+  background-color: var(--chatterly-quote);
+  opacity: 1;
+}
+
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-quote-message .sendbird-quote-message__replied-message :is(.sendbird-quote-message__replied-message__text-message, .sendbird-quote-message__replied-message__file-message) .sendbird-label--color-onbackground-1 {
+  color: var(--chatterly-chat-muted);
+}
+
+/* Times, dates, sender names, "… is typing", and reply labels on the chat background, and the
+   secondary text of the chat list: darker than UIKit's gray, so they keep a 4.5:1 contrast. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-conversation__messages :is(.sendbird-label--color-onbackground-2, .sendbird-label--color-onbackground-3),
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-conversation__footer :is(.sendbird-label--color-onbackground-2, .sendbird-label--color-onbackground-3) {
+  color: var(--chatterly-chat-muted);
+}
+
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-channel-list :is(.sendbird-label--color-onbackground-2, .sendbird-label--color-onbackground-3) {
+  color: var(--chatterly-muted);
+}
+
+/* Check marks of sent and delivered messages, in the conversation and the chat list: a gray that
+   stays visible on the chat background. Read messages get blue ones from CHATTERLY_COLOR_SET. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-status .sendbird-icon-color--sent [class*='fill'] {
+  fill: var(--chatterly-tick);
+}
+
+/* The message input: a rounded field on the chat background. UIKit's focus border stays. */
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-input .sendbird-message-input--textarea {
+  border-radius: 24px;
+}
+
+:is(.sendbird-theme--light, .sendbird-theme--dark) .chatterly-shell .sendbird-message-input .sendbird-message-input--textarea:not(:focus) {
+  border-color: var(--chatterly-line);
+}
+
+/* Phones: 16px text in the message input, the size the rest of the app uses for fields on a phone,
+   so iPhone Safari does not zoom in when the input gets focus. */
+@media (max-width: 767px) {
+  .chatterly-shell .sendbird-message-input .sendbird-message-input--textarea,
+  .chatterly-shell .sendbird-message-input .sendbird-message-input--placeholder {
+    font-size: 16px;
+  }
+}
