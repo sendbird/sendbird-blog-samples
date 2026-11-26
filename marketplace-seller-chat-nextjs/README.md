@@ -15,7 +15,7 @@ The code in both apps is exactly as it was before and after that run. Only this 
 
 ## Run it
 
-You need Node.js 20.9 or later and a Sendbird application with no real users, because trying the app creates test users and conversations in it.
+You need Node.js 20.19+, 22.13+, or 24+ and a Sendbird application with no real users, because trying the app creates test users and conversations in it.
 
 ### Run the finished app
 
@@ -75,8 +75,11 @@ This is a demo. Before real users log in:
 1. Replace the demo login with real authentication. `app/api/auth/login/route.ts` logs in any of the four demo users without a password. Point the request's `getCurrentUser()` at your own auth library.
 2. Keep `SENDBIRD_API_TOKEN` on the server only.
 3. Block connections without a token. In the Sendbird Dashboard, go to Settings > Application > Security > [Access token permission](https://sendbird.com/docs/chat/sdk/v4/javascript/application/authenticating-a-user/authentication) and stop users without a token from logging in. While connections without a token are allowed, anyone who knows the App ID can connect as another user ID without going through this app's Route Handler. Before you change it, make sure every client of the application connects with a session token.
-4. Review the generated code. In particular, check that the two Route Handlers never take a user ID from the request body.
-5. Fix a known issue in the generated conversation list. While the chat widget is closed, the list has no height, so the effect in `components/chat/ChatWidget.tsx` that fills a short list keeps loading pages until every conversation is loaded. Users with many conversations make those requests on every page load. Load the next page only while the widget is open and the list has a height.
+4. Block group channel creation from the SDK. Conversation URLs are derived from the product ID and the buyer ID, so a user who can create channels from the SDK can create a channel at another buyer's URL first. The server then finds a channel that fails its checks, and that buyer gets a 409 for that product every time. Ask Sendbird support to block group channel creation from clients for your application; the Platform API that this app's server uses can still create channels. If you host a public demo, check this setting on the demo's application too.
+5. Review the generated code. In particular, check that the two Route Handlers never take a user ID from the request body.
+6. Fix a known issue in the generated conversation list. While the chat widget is closed, the list has no height, so the effect in `components/chat/ChatWidget.tsx` that fills a short list keeps loading pages until every conversation is loaded. Users with many conversations make those requests on every page load. Load the next page only while the widget is open and the list has a height.
+7. Fix a known issue when opening conversations. If a user opens the chat on one product and then on another before the first request finishes, the first response can arrive last and replace the conversation shown. In `openProductConversation()` in `components/chat/chat-client.ts`, show the channel only for the most recent request.
+8. Decide what logout should end. Logging out disconnects the chat in the current tab only. Other tabs stay connected, and session tokens already issued stay valid until they expire one hour after issue.
 
 ## How it was built
 
