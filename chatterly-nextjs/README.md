@@ -8,7 +8,7 @@ This folder holds the code from the post "Build a WhatsApp-Style Messenger in Ne
 
 ## Run it
 
-You need Node.js 20.9 or later and a Sendbird application. Run the commands below in this folder (`chatterly-nextjs/`).
+You need Node.js 20.19+, 22.13+, or 24+ and a Sendbird application. Run the commands below in this folder (`chatterly-nextjs/`).
 
 1. Copy `.env.example` to `.env.local` and fill in the three values.
 2. Install and start the app:
@@ -39,10 +39,10 @@ Reactions show up only when they are enabled in your application's settings. Voi
 Chatterly is a demo. Before real users sign in:
 
 1. Replace the demo sign-in with real authentication. `app/api/auth/sign-in/route.ts` trusts whatever user ID is entered.
-2. Use sessions that the server can revoke, and revoke the user's Sendbird session tokens at sign-out ([Revoke all session tokens](https://sendbird.com/docs/chat/platform-api/v3/user/managing-session-tokens/revoke-all-session-tokens) in the Platform API). The server keeps no record of the demo session cookie, and every token request renews it for 7 days, so a cookie copied before sign-out keeps getting tokens. [sendbird/sendbird-uikit-nextjs-sample](https://github.com/sendbird/sendbird-uikit-nextjs-sample), a human-reviewed sample with the same structure (sign-in, token Route Handler, UIKit), [revokes the tokens at sign-out](https://github.com/sendbird/sendbird-uikit-nextjs-sample/blob/main/app/login/actions.ts).
+2. Invalidate the app session on your server at sign-out. For sign-out across devices, use the Platform API to [revoke all Sendbird session tokens](https://sendbird.com/docs/chat/platform-api/v3/user/managing-session-tokens/revoke-all-session-tokens) for that user. The server keeps no record of the demo session cookie, and every token request renews it for 7 days, so a cookie copied before sign-out keeps getting tokens. [sendbird/sendbird-uikit-nextjs-sample](https://github.com/sendbird/sendbird-uikit-nextjs-sample), a human-reviewed sample with the same structure (sign-in, token Route Handler, UIKit), [revokes the tokens at sign-out](https://github.com/sendbird/sendbird-uikit-nextjs-sample/blob/main/app/login/actions.ts).
 3. Keep `SENDBIRD_API_TOKEN` on the server only.
 4. Choose a session token lifetime that fits your app. Tokens last 24 hours (`SESSION_TOKEN_TTL_MS` in `lib/server/sendbird-platform.ts`), and a token already issued stays usable until it expires, even after sign-out.
-5. Block connections without a token. Change the token policy to "Token required" in your Sendbird application's security settings, or run `sendbird app auth-policy set --guest-user-policy 2 --yes` with the Sendbird CLI. While tokenless access is allowed, anyone who knows the App ID can connect without going through this Route Handler.
+5. Block connections without a token. Once every client of your Sendbird application connects with a token, change the token policy to "Token required" in the application's security settings, or run `sendbird app auth-policy set --guest-user-policy 2 --yes` with the Sendbird CLI. The CLI changes the application it has selected, so first run `sendbird app get` and check that its `app_id` matches `NEXT_PUBLIC_SENDBIRD_APP_ID`. While tokenless access is allowed, anyone who knows the App ID can connect without going through this Route Handler.
 
 ## How it was built
 
